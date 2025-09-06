@@ -1,0 +1,240 @@
+
+:root {
+    --primary-color: #0b2774;
+    --secondary-color: #f4f4f4;
+    --accent-color: #007BFF;
+    --text-color: #555;
+    --light-text-color: #fff;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 1rem;
+}
+
+
+header {
+    background: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 2rem 0;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    font-size: 2.5rem;
+}
+
+#navbar {
+    background: #272525;
+    color: var(--light-text-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hamburger-icon {
+    display: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--light-text-color);
+    padding: 1rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0.8rem 0;
+}
+
+.nav-links li a {
+    color: var(--light-text-color);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0 1.5rem;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-links li a:hover {
+    color: var(--accent-color);
+}
+
+
+main {
+    padding: 2rem 0;
+}
+
+section {
+    background: var(--light-text-color);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+section h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+#description p {
+    text-align: justify;
+}
+
+
+#skills ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#skills ul li {
+    background: var(--accent-color);
+    color: var(--light-text-color);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+#skills ul li:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.projects-grid article {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border-left: 5px solid var(--accent-color);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.projects-grid article img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.projects-grid article:hover {
+    transform: scale(1.03);
+    border-left-color: var(--primary-color);
+}
+
+.projects-grid article h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+
+#contact form {
+    display: grid;
+    gap: 1.5rem;
+}
+
+#contact label {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+#contact textarea {
+    min-height: 150px;
+}
+
+#contact button {
+    background: var(--accent-color);
+    color: var(--light-text-color);
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#contact button:hover {
+    background: #0056b3;
+}
+
+
+footer {
+    background: var(--primary-color);
+    color: var(--light-text-color);
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+}
+
+
+@media (max-width: 768px) {
+    #navbar {
+        justify-content: space-between;
+        padding: 0 1rem;
+    }
+    .hamburger-icon {
+        display: block;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #444;
+    }
+    .nav-links.active {
+        display: flex; 
+    }
+    .projects-grid {
+        grid-template-columns: 1fr; 
+    }
+}
